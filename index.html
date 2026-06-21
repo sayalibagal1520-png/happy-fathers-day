@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Happy Father's Day </title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #4a154b, #8a1574, #1f3c88);
+            background-size: 400% 400%;
+            animation: bgMove 12s ease infinite;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        @keyframes bgMove {
+            0% {
+                background-position: 0% 50%
+            }
+
+            50% {
+                background-position: 100% 50%
+            }
+
+            100% {
+                background-position: 0% 50%
+            }
+        }
+
+        .bg-animation {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(255, 255, 255, .15), transparent 25%),
+                radial-gradient(circle at 80% 30%, rgba(255, 215, 0, .15), transparent 25%),
+                radial-gradient(circle at 50% 80%, rgba(255, 105, 180, .15), transparent 25%);
+            animation: floatbg 10s infinite alternate;
+        }
+
+        @keyframes floatbg {
+            100% {
+                transform: scale(1.2) rotate(5deg);
+            }
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            border-radius: 30px;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 3rem;
+            color: #ffd700;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            margin: 10px 0;
+        }
+
+        .father-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid gold;
+            box-shadow: 0 0 30px gold;
+            margin: 20px auto;
+            display: block;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            margin: 15px 0;
+            color: #ffeaa7;
+        }
+
+        .message {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .btn {
+            margin-top: 20px;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 600;
+            background: linear-gradient(45deg, #ffd700, #ffb300);
+            color: black;
+            transition: .4s;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 30px rgba(255, 215, 0, .8);
+        }
+
+        .gallery {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .gallery h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #ffd700;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .photo {
+            height: 250px;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, .3);
+        }
+
+        .photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: .6s;
+        }
+
+        .photo:hover img {
+            transform: scale(1.1);
+        }
+
+        .section {
+            padding: 60px 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .timeline div {
+            padding: 15px;
+            background: rgba(255, 255, 255, .08);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            font-size: 18px;
+        }
+
+        .heart {
+            position: fixed;
+            pointer-events: none;
+            animation: float 8s linear forwards;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+        }
+
+
+
+        #msg {
+            margin-top: 20px;
+            font-size: 1.4rem;
+            color: #ffd700;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <div class="bg-animation"></div>
+
+
+
+    <section class="hero">
+
+        <div class="card">
+
+            <h1>❤️ Happy Father's Day ❤️</h1>
+
+
+
+            <img src="father.jpeg" class="father-photo" alt="Father">
+
+            <p class="subtitle" id="type"></p>
+
+            <p class="message">
+                Dear Papa ❤️<br><br>
+
+                Thank you for your endless love, sacrifices, support, and guidance.
+                You are my first hero and my forever inspiration.
+
+                <br><br>
+
+
+
+            </p>
+
+            <button class="btn" onclick="celebrate()">
+                🎉 Special Surprise
+            </button>
+
+            <br>
+
+
+
+            <div id="msg"></div>
+
+        </div>
+
+    </section>
+
+    <section class="gallery">
+
+        <h2>📸 Family Memories</h2>
+
+        <div class="grid">
+
+            <div class="photo">
+                <img src="photo1.jpg.jpg">
+            </div>
+
+            <div class="photo">
+                <img src="photo2.jpg.jpg">
+            </div>
+
+            <div class="photo">
+                <img src="photo3.jpg.jpg">
+            </div>
+
+            <div class="photo">
+                <img src="photo4.jpg.jpeg">
+            </div>
+
+            <div class="photo">
+                <img src="photo5.jpg.jpeg">
+            </div>
+
+            <div class="photo">
+                <img src="photo6.jpg.jpeg">
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="section">
+
+        <h2 style="color:#ffd700">💌 Message From Sayali</h2>
+
+        <p style="line-height:2;margin-top:20px;">
+            Dad, every success in my life carries your blessings.
+            Thank you for always believing in me and supporting my dreams.
+            I am proud to be your daughter.
+
+            Love You Forever ❤️
+        </p>
+
+    </section>
+
+    <section class="section">
+
+        <h2 style="color:#ffd700">✨ Beautiful Memories</h2>
+
+        <div class="timeline">
+
+            <div>👶 Childhood Memories Together</div>
+
+            <div>🏫 Supporting Me In School</div>
+
+            <div>🎓 My Graduation Journey</div>
+
+            <div>💼 Guiding My Career</div>
+
+            <div>❤️ Forever My Hero</div>
+
+        </div>
+
+    </section>
+
+    <footer>
+
+        ❤️ Made With Infinite Love By Sayali ❤️
+
+        <br><br>
+
+        Happy Father's Day !!!!!
+
+    </footer>
+
+    <script>
+
+        const text =
+            "My First Hero • My Forever Hero ❤️";
+
+        let i = 0;
+
+        function typeEffect() {
+
+            if (i < text.length) {
+
+                document.getElementById("type").innerHTML += text.charAt(i);
+
+                i++;
+
+                setTimeout(typeEffect, 70);
+
+            }
+
+        }
+
+        typeEffect();
+
+        function playMusic() {
+
+            document.getElementById("music").play();
+
+        }
+
+        function celebrate() {
+
+            document.getElementById("msg").innerHTML =
+                "🎉 Love You Papa! Happy Father's Day! 🎉";
+
+            for (let i = 0; i < 60; i++) {
+
+                let heart = document.createElement("div");
+
+                heart.className = "heart";
+
+                heart.innerHTML = "❤️";
+
+                heart.style.left = Math.random() * 100 + "vw";
+
+                heart.style.fontSize = (20 + Math.random() * 30) + "px";
+
+                heart.style.animationDuration = (4 + Math.random() * 5) + "s";
+
+                document.body.appendChild(heart);
+
+                setTimeout(() => heart.remove(), 9000);
+
+            }
+
+        }
+
+    </script>
+
+</body>
+<a href="https://wa.me/?text=Happy%20Father's%20Day%20Papa%20❤️" target="_blank" class="btn">
+    📱 Share on WhatsApp
+</a>
+
+</html>
